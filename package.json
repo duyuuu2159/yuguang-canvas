@@ -1,0 +1,33 @@
+{
+  "name": "yuguang-canvas",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "author": "duyuuu2159",
+  "description": "鱼光画布：手机上也好用的分镜画布，内容存在本机，可接自己的接口生成图片和视频",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/duyuuu2159/yuguang-canvas.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node scripts/build.mjs && node scripts/serve.cjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:browser": "node test/browser/generate.cjs chromium && node test/browser/interruptions.cjs"
+  },
+  "dependencies": {
+    "@xyflow/react": "13.1.0",
+    "idb-keyval": "6.3.0",
+    "lucide-react": "1.94.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.182.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.62.1"
+  }
+}

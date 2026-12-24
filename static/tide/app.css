@@ -1,0 +1,53 @@
+*{box-sizing:border-box}body{margin:0;background:#031323;color:#f4ffff;font:14px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;user-select:none;overflow:hidden;-webkit-tap-highlight-color:transparent;--edge:clamp(24px,3.5vw,68px)}
+#scene,canvas{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+header,footer,.identity,a,.actions,.tints,button{display:flex;align-items:center}
+header,footer{position:fixed;pointer-events:none;justify-content:space-between;left:0;right:0;padding:var(--edge);padding-left:max(var(--edge),env(safe-area-inset-left));padding-right:max(var(--edge),env(safe-area-inset-right));text-shadow:0 2px 6px #02162b60}
+header{top:0;padding-top:max(32px,env(safe-area-inset-top));background:linear-gradient(#010a1650,transparent)}
+footer{bottom:0;padding-bottom:max(36px,env(safe-area-inset-bottom));background:linear-gradient(transparent,#010a1660)}
+button,a{color:inherit;background:none;font:inherit;text-decoration:none;pointer-events:auto;gap:9px;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .2s}
+button{justify-content:center;border-radius:28px;border:1px solid #ffffff40;min-height:46px;padding:0 20px}
+button:focus-visible,a:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.55}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:20px;font-weight:550;letter-spacing:.16em;margin:0 0 0 14px}
+b{font:11px/1.35 sans-serif;letter-spacing:.24em;margin-left:15px;border-left:1px solid #ffffff60;padding-left:16px;color:#e0faffbe}
+a{font-size:13px;letter-spacing:.08em;padding:10px 0}
+.tints button{height:42px;min-height:42px;width:42px;border:none;padding:0;position:relative}
+.tints button:nth-child(1){--tone:#4ac9dd}
+.tints button:nth-child(2){--tone:#ff9173}
+.tints button:nth-child(3){--tone:#b899ff}
+.tints button:before,.tints button:after{content:'';position:absolute;border-radius:100%}
+.tints button:before{width:23px;height:23px;background:linear-gradient(145deg,white -20%,var(--tone) 46%,#071425 120%)}
+.tints button[aria-pressed=true]:after{width:31px;height:31px;border:1px solid white}
+#tint{margin-left:12px;font-size:13px;letter-spacing:.15em}
+#hint{position:absolute;left:50%;transform:translateX(-50%);font-size:13px;letter-spacing:.17em;color:#e0faffad;margin:0;transition:opacity 1s}
+.actions{gap:12px}
+.actions button{background-color:#ffffff0b;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#pause{width:46px;padding:0}
+#pause:not(.stopped) #play-icon,#pause.stopped #pause-icon{display:none}
+#send{font-weight:600;background:#edffff;color:#052336}
+aside{position:fixed;left:50%;bottom:calc(112px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:12px 18px;border-radius:18px;background:#041627cd;font-size:13px;pointer-events:none;text-align:center;width:max-content;max-width:90%}
+aside:empty{display:none}
+@media(hover:hover){button:hover{border-color:#ffffff80;background-color:#ffffff1f}#send:hover{background:#b6f8ff}a:hover{color:#b6f8ff}}
+@media(max-width:910px){#hint{bottom:105px}}
+@media(max-width:640px){
+  body{--edge:18px}
+  header{padding-top:max(env(safe-area-inset-top),17px)}
+  h1{font-size:17px;margin-left:9px}
+  .identity img{width:32px}
+  b{display:none}
+  a{font-size:12px;gap:6px}
+  footer{flex-direction:column;gap:18px;padding-bottom:max(22px,env(safe-area-inset-bottom))}
+  .actions{gap:10px}
+  .actions button{font-size:13px;padding:0 16px}
+  #pause{padding:0}
+  #hint{bottom:calc(147px + env(safe-area-inset-bottom));font-size:12px;width:100%;text-align:center}
+  aside{bottom:calc(180px + env(safe-area-inset-bottom))}
+}
+@media(max-width:360px){#save{width:46px;padding:0}#save span{display:none}}
+@media(max-height:500px){header{padding-top:8px}footer{padding-bottom:8px;flex-direction:row}#hint{display:none}#save{width:46px;padding:0}#save span{display:none}aside{bottom:72px}}
+@media(max-height:500px) and (max-width:510px){#tint{display:none}footer{gap:0}footer .actions{gap:5px}.tints button{width:34px}.actions button{padding:0 9px}}
+
+
+@media(max-width:360px){body{--edge:13px}.identity{gap:8px}.identity b{display:none}}

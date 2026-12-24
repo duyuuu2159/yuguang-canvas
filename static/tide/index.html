@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#031323">
+  <title>潮汐暗房 · 鱼光画布</title>
+  <meta name="description" content="拨动一片会发光的深海，留下属于你的海月。">
+  <link rel="icon" href="./shell.svg" type="image/svg+xml">
+  <link href="./app.css" rel="stylesheet">
+</head>
+<body>
+  <main id="scene" aria-label="发光的海月水母在深海中漂浮。按住拖动可以拨动水流，按空格暂停。"></main>
+  <header>
+    <div class="identity"><img src="./shell.svg" width="39" alt=""><h1>潮汐暗房</h1><b>TIDAL ROOM</b></div>
+    <a href="../canvas/index.html" aria-label="回到画布"><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg>回到画布</a>
+  </header>
+  <footer>
+    <div class="tints" role="group" aria-label="选择海水颜色">
+      <button aria-label="蓝潮" aria-pressed="true"></button>
+      <button aria-label="晚霞" aria-pressed="false"></button>
+      <button aria-label="极夜" aria-pressed="false"></button>
+      <span id="tint">蓝潮</span>
+    </div>
+    <p id="hint">按住拖动，拨开海流</p>
+    <div class="actions">
+      <button id="pause" aria-label="暂停" title="暂停 (空格)">
+        <svg id="pause-icon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></svg>
+        <svg id="play-icon" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></svg>
+      </button>
+      <button id="save" aria-label="保存图片" title="保存图片"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg><span>保存图片</span></button>
+      <button id="send">送到画布<svg viewBox="0 0 24 24"><path d="m5 19 14-14M5 5h14v14"/></svg></button>
+    </div>
+  </footer>
+  <aside role="status" aria-live="polite"></aside>
+  <script defer src="./app.js"></script>
+</body>
+</html>
