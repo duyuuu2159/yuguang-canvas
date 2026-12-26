@@ -1,8 +1,10 @@
+<img src="./docs/duyu-cover.webp" width="100%" alt="多媒体分镜">
+
 # 鱼光画布
 
-手机上也好用的分镜画布。把照片、视频和便签摆在一张桌面上，用线连起来，排好顺序直接放映。
+[English](README.en.md)　·　**[运行](#start-here)**　·　[项目目录](https://github.com/duyuuu2159/duyuuu2159/blob/main/PROJECTS.zh-CN.md)
 
-[English](README.en.md)
+手机上也好用的分镜画布。把照片、视频和便签摆在一张桌面上，用线连起来，排好顺序直接放映。
 
 ![电脑上的画布](docs/desktop.webp)
 
@@ -13,6 +15,8 @@
 - 附带一个小暗房：拨动一片发光的深海，把喜欢的一帧送进画布
 
 没有账号，没有服务器，没有统计代码。不填接口时，整个画布都能离线用。
+
+<a name="start-here"></a>
 
 ## 运行
 
@@ -84,3 +88,7 @@ npm run build && npm run test:browser
 - 卡片排列的部分代码改自 [video-canvas](https://github.com/zaylora/video-canvas)，MIT，全文在 [licenses/video-canvas.txt](licenses/video-canvas.txt)
 - 标题字体是 Noto Serif SC 的子集，使用 [SIL OFL 1.1](licenses/OFL.txt)
 - 构建时会把打包进去的每个依赖的许可全文写进 `dist/canvas/NOTICE.txt`
+
+---
+
+接着逛　·　[FramePort](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/frameport) — 视频抽帧

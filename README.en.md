@@ -1,8 +1,10 @@
+<img src="./docs/duyu-cover.webp" width="100%" alt="Storyboards">
+
 # Yuguang Canvas · 鱼光画布
 
-A storyboard canvas that works well on a phone. Lay out photos, videos and sticky notes on one table, connect them with threads, and play them in order.
+[简体中文](README.md)　·　**[Run it](#start-here)**　·　[All projects](https://github.com/duyuuu2159/duyuuu2159/blob/main/PROJECTS.md)
 
-[简体中文](README.md) · The interface is in Chinese only.
+The interface is in Chinese. A storyboard canvas that works well on a phone. Lay out photos, videos and sticky notes on one table, connect them with threads, and play them in order.
 
 ![The canvas on a desktop](docs/desktop.webp)
 
@@ -13,6 +15,8 @@ A storyboard canvas that works well on a phone. Lay out photos, videos and stick
 - A small darkroom: stir a glowing sea and send a frame to the canvas
 
 No account, no server, no analytics. Without an API configured, everything works offline.
+
+<a name="start-here"></a>
 
 ## Run it
 
@@ -56,3 +60,7 @@ npm run build && npm run test:browser
 ## License
 
 Code and sample media are under the [MIT License](LICENSE). The sample images and video are rendered by the darkroom code. Card arrangement is partly adapted from [video-canvas](https://github.com/zaylora/video-canvas) (MIT, [full text](licenses/video-canvas.txt)). The title font is a subset of Noto Serif SC under the [SIL OFL 1.1](licenses/OFL.txt). Full license texts of bundled dependencies are written to `dist/canvas/NOTICE.txt` at build time.
+
+---
+
+Explore next　·　[FramePort](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/frameport) — Video to frames
