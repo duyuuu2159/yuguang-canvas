@@ -107,6 +107,7 @@ test('视频失败带上说明；换了 Key 说清楚；取消不再查询', asy
   const stuck = await startVideo(cfg, { ...film, model: 'film-stuck', request: 'request-0005' }), stop = new AbortController()
   setTimeout(() => stop.abort(), 60)
   await assert.rejects(waitVideo(cfg, stuck, { every: 10, signal: stop.signal }), e => e.kind === 'cancel')
+  await new Promise(r => setTimeout(r, 60)) // 取消的瞬间可能有一次查询已经在路上，等它落地再数
   const n = api.log.length
   await new Promise(r => setTimeout(r, 60))
   assert.equal(api.log.length, n)
