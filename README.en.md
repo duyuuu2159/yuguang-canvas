@@ -46,7 +46,7 @@ Open “更多” (More) → “鱼令港 Key” and paste a Fishport key. Creat
 - **Video is charged at the price shown, and only when it succeeds.** If the price has changed, the request is returned instead of costing more. Image prices are the lowest available line; the amount actually charged is shown when the image arrives.
 - **Nothing is resent automatically after a failure.** A cancelled request may still be billed.
 - **Unfinished videos can be resumed** within 24 hours after closing the page, without submitting again.
-- **Selected pictures become the first and last frames of a video.** Images are drawn from text only until Fishport opens reference images to keys; the canvas will pick that up by itself.
+- **Selected pictures become the first and last frames of a video.** For images, the selected pictures are sent along as references, up to six at a time. Models that do not take references are left out of the list, and nothing is charged when no picture comes back.
 - Automated tests run against a local mock API.
 
 To point it somewhere else, edit `PORT` at the top of `src/canvas/provider.mjs`.
