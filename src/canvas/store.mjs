@@ -8,6 +8,8 @@
 import { createStore, get, del } from 'idb-keyval'
 import { after, card, example, measure, sized, uid, upgrade } from './board.mjs'
 
+// 线上早先那一版用的是另一个仓库，只有一张画布
+const ELDER = 'yg-studio-v1'
 const BOARD = 'board:', ASSET = 'asset:', COVER = 'cover:', GONE = 'gone:', INDEX = 'index', LEGACY = 'current'
 const db = createStore('yg-r151-studio-v1', 'boards')
 const range = prefix => IDBKeyRange.bound(prefix, prefix + '\uffff')
@@ -177,13 +179,13 @@ export const sweep = (now = false) => run('readwrite', async (store, req) => {
   return loose.length
 })
 
-async function migrate(old) {
+/** still：真正写入前再看一眼要不要搬，两个窗口同时打开时只搬一次 */
+async function migrate(old, still) {
   const nodes = await upgrade(old.nodes)
   const edges = old.edges ?? old.nodes.filter(n => n.data.parent).map(n => ({ id: `e-${n.data.parent}-${n.id}`, source: n.data.parent, target: n.id }))
   const { list, assets } = flatten(nodes), id = uid()
   await run('readwrite', async (store, req) => {
-    // 两个窗口同时打开时只搬一次
-    if (!await req(store.getKey(LEGACY))) return
+    if (!await still(store, req)) return
     await write(store, req, { id, title: old.title || '未命名画布', nodes: list, edges: slim(edges), rev: 1, updated: Date.now() }, assets)
     store.delete(LEGACY)
   })
@@ -200,14 +202,25 @@ async function takeTide(board) {
   return { ...board, nodes, rev, focus: id }
 }
 
+// 只读不删，万一搬得不对，原来那份还在
+async function readElder() {
+  try {
+    if (indexedDB.databases && !(await indexedDB.databases()).some(d => d.name === ELDER)) return null
+    const old = await get('current', createStore(ELDER, 'boards'))
+    return Array.isArray(old?.nodes) && old.nodes.length ? old : null
+  } catch {
+    return null
+  }
+}
+
 /** 打开应用：先看这个窗口上次开的画布，再看全局最近一张，都没有就放示例 */
 export async function boot(preferred) {
   const { index, legacy } = await run('readonly', async (store, req) => ({ index: await req(store.get(INDEX)), legacy: await req(store.get(LEGACY)) }))
-  if (legacy) {
-    await migrate(legacy)
-    preferred = null
-  }
-  const list = legacy ? await run('readonly', (store, req) => req(store.get(INDEX))) : index
+  const elder = !legacy && !index && await readElder()
+  if (legacy) await migrate(legacy, (store, req) => req(store.getKey(LEGACY)))
+  if (elder) await migrate(elder, async (store, req) => !await req(store.getKey(INDEX)))
+  if (legacy || elder) preferred = null
+  const list = legacy || elder ? await run('readonly', (store, req) => req(store.get(INDEX))) : index
   let board = null
   for (const id of [preferred, list?.active, ...(list?.boards ?? []).map(b => b.id)]) {
     if (id && (board = await readBoard(id))) break

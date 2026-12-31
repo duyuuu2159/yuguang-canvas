@@ -7,9 +7,9 @@ import { App, saveFile } from './app.jsx'
 import { pack } from './backup.mjs'
 import { boot, createBoard } from './store.mjs'
 
-// 放在网站里时跟随网站的浅色、深色设置，单独使用时跟随系统
+// 放在网站的子目录里时跟随网站的浅色、深色设置，单独使用时跟随系统
 try {
-  const theme = localStorage.getItem('dy:r151:theme') ?? (!__HOME__ && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : '')
+  const theme = localStorage.getItem('dy:r151:theme') ?? (!__HOME__.startsWith('/') && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : '')
   if (theme === 'dark') {
     document.documentElement.dataset.theme = 'dark'
     document.querySelector('meta[name=theme-color]')?.setAttribute('content', '#182d31')

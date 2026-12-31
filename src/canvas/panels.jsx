@@ -183,9 +183,9 @@ export function Help({ close }) {
         <dt>连线</dt><dd>选中卡片，点“连线”，再点要连到的卡片。点中连线可以剪断。</dd>
         <dt>多选</dt><dd>选中卡片，点“多选”，再点其他卡片，可以一起移动、排列、复制和移除。</dd>
         <dt>大小</dt><dd>选中卡片后，拖右下角的圆角。</dd>
-        <dt>生成</dt><dd>先选中便签或画面，再点“生成”，会用上选中的文字和画面。要先在接口设置里填自己的 Key。</dd>
+        <dt>生成</dt><dd>先选中便签或画面，再点“生成”，会用上选中的文字，做视频时选中的画面当首帧和尾帧。图片和视频由鱼令港生成，先在“更多”里填一把 Key，费用从你的余额里扣。</dd>
         <dt>放映</dt><dd>按卡片上的编号一张张播放。点左右两侧切换，点中间暂停。</dd>
-        <dt>保存</dt><dd>改动会自动存在这台设备的浏览器里，只有点“生成”时才会把描述和参考图发到你填的接口。清理浏览器数据会一起清掉，重要的画布请备份成文件。</dd>
+        <dt>保存</dt><dd>改动会自动存在这台设备的浏览器里，只有点“生成”时才会把描述和参考图发到鱼令港。清理浏览器数据会一起清掉，重要的画布请备份成文件。</dd>
       </dl>
       {mouse && <><h3>键盘</h3><dl className="keys">{KEYS.map(([k, v]) => <div key={k}><dt><kbd>{k}</kbd></dt><dd>{v}</dd></div>)}</dl></>}
       <div className="actions"><a className="sub" href="./NOTICE.txt" target="_blank" rel="noreferrer">开源许可</a><i /><button type="button" className="primary" onClick={close}>知道了</button></div>

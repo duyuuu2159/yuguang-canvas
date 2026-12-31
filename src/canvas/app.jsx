@@ -39,7 +39,7 @@ const aria = {
   'minimap.ariaLabel': '缩略地图',
   'handle.ariaLabel': '连线圆点'
 }
-const FRAME = { image: { wide: [3, 2], square: [1, 1], tall: [2, 3] }, video: { wide: [16, 9], tall: [9, 16] } }
+const FRAME = { image: { wide: [3, 2], square: [1, 1], tall: [2, 3] }, video: { wide: [16, 9], tall: [9, 16], square: [1, 1] } }
 const KIND = { note: '便签', image: '图片', video: '视频' }
 const nameOf = n => n.data.kind === 'note' ? (n.data.prompt || '').slice(0, 24) : n.data.title
 
@@ -373,7 +373,7 @@ export function App() {
 
   /* ---------- 生成 ---------- */
 
-  const land = (job, data) => {
+  const land = (job, data, yuan) => {
     const n = card(uid(), job.x, job.y, data), have = new Set(now.current.nodes.map(x => x.id))
     if (job.stray) n.position = spot(size(n).w, size(n).h)
     const lines = job.from.filter(id => have.has(id)).map(id => link(id, n.id))
@@ -382,16 +382,18 @@ export function App() {
     setNodes(list => [...list, n])
     setEdges(list => [...list, ...lines])
     navigator.storage?.persist?.().catch(() => {})
-    if (!inView(rect(n))) say(`“${data.title}”做好了`, { label: '去看看', run: () => { setToast(null); reveal(rect(n), true) } })
+    const paid = yuan ? `，扣了 ¥${yuan.toFixed(2)}` : ''
+    if (!inView(rect(n))) say(`“${data.title}”做好了${paid}`, { label: '去看看', run: () => { setToast(null); reveal(rect(n), true) } })
+    else if (paid) say('做好了' + paid)
   }
   const jobs = useJobs({ board, current: () => now.current.id, put: land, say })
   now.current.jobs = jobs
   const making = jobs.jobs.filter(j => j.board === board)
 
-  const generate = ({ kind, prompt, ratio, count, seconds, model, refs, notes }) => {
+  const generate = ({ kind, prompt, count, refs, notes, ask }) => {
     setModal(null)
     const small = narrow(), gap = small ? 16 : 28, cols = count > 1 ? 2 : 1, rows = Math.ceil(count / cols)
-    const full = sized(...FRAME[kind][ratio]), k = small ? Math.min(1, (360 - gap * (cols - 1)) / cols / full.w) : 1
+    const full = sized(...FRAME[kind][ask.ratio]), k = small ? Math.min(1, (360 - gap * (cols - 1)) / cols / full.w) : 1
     const w = Math.round(full.w * k), h = Math.round(full.h * k), step = h + 62 + gap
     const group = { w: w * cols + gap * (cols - 1), h: step * rows - gap }
     // 放在来源的右边；手机上接在最下面
@@ -399,7 +401,7 @@ export function App() {
     const at = small || !b ? spot(group.w, group.h) : beside(placed(), b, group.w, group.h)
     jobs.start(Array.from({ length: count }, (_, i) => ({
       board, kind, prompt, from, w, h, x: at.x + i % cols * (w + gap), y: at.y + Math.floor(i / cols) * step,
-      refs: refs.map(n => n.data), ask: { model, ratio, ...(kind === 'video' && { seconds }) }
+      refs: refs.map(n => n.data), ask
     })))
     setNodes(plain) // 来源不再选中，操作条和高亮的连线不挡新卡片
     const r = box(), to = { ...at, ...group }, both = view([...src, { position: at, measured: { width: group.w, height: group.h } }], r.width, r.height)
@@ -416,11 +418,11 @@ export function App() {
     jobs.cancel(job.id)
     setModal({ type: 'make', back: true, ...sources(job.from.map(id => now.current.nodes.find(n => n.id === id)).filter(Boolean)) })
   }
-  const setKeys = (keys, cleared) => {
+  const setKeys = (keys, note, cleared) => {
     saveKeys(keys)
     jobs.resume()
     setModal(!cleared && modal.make ? { ...modal.make, back: true } : null)
-    if (cleared || !modal.make) say(cleared ? '接口和 Key 已清除' : '接口已保存')
+    say(note)
   }
 
   /* ---------- 拖动吸附 ---------- */
@@ -616,7 +618,7 @@ export function App() {
               [LayoutGrid, '我的画布', () => void browse()],
               [GalleryVertical, '导出分镜长图', () => setModal({ type: 'sheet', nodes: order(nodes, edges) }), none],
               [Archive, '备份成文件', () => void backup(), none],
-              [KeyRound, '接口设置', () => setModal({ type: 'setup' })],
+              [KeyRound, '鱼令港 Key', () => setModal({ type: 'setup' })],
               [CircleHelp, '使用帮助', () => setModal({ type: 'help' })]
             ]} />
           )}

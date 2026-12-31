@@ -1,10 +1,10 @@
 {
   "name": "yuguang-canvas",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "license": "MIT",
   "author": "duyuuu2159",
-  "description": "鱼光画布：手机上也好用的分镜画布，内容存在本机，可接自己的接口生成图片和视频",
+  "description": "鱼光画布：手机上也好用的分镜画布，内容存在本机，用鱼令港生成图片和视频",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/duyuuu2159/yuguang-canvas.git"

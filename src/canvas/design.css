@@ -187,29 +187,43 @@ dd{color:var(--soft)}
 .chips span{padding:0 14px;border:1px solid var(--line);color:var(--soft)}
 .chips :checked+span{border-color:var(--teal);color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
 .seg :focus-visible+span,.chips :focus-visible+span{outline:2px solid var(--teal);outline-offset:2px}
-.makeText,.makeOpts{display:grid;gap:12px;align-content:start;min-width:0}
-.makeText textarea{height:clamp(96px,calc(100dvh - var(--kb,0px) - 430px),160px)}
+.makeText,.makeOpts{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;min-width:0}
+.makeText textarea{height:clamp(84px,calc(100dvh - var(--kb,0px) - 500px),144px)}
+.film .makeText textarea{height:clamp(84px,calc(100dvh - var(--kb,0px) - 560px),144px)}
 .refs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .refs li{position:relative;flex:none;width:88px;height:72px;border-radius:6px;overflow:hidden;background:#0c2030}
 .refs img,.refs video{width:100%;height:100%;object-fit:cover;display:block}
+.refs em{position:absolute;left:0;bottom:0;padding:0 7px;font:500 12px/22px var(--sans);color:#fffefa;background:#182f32d9;border-radius:0 6px 0 0}
 .refs button{position:absolute;right:0;top:0;width:44px;height:44px;display:grid;place-items:start end;padding:4px}
 .refs svg{width:24px;height:24px;padding:4px;border-radius:50%;background:#182f32;color:#fffefa;stroke-width:2.4}
 .makeForm .desc,.setupForm .desc{margin:0;font-size:14px;line-height:1.7}
 .makeForm .actions,.setupForm .actions{position:sticky;bottom:0;margin:0 0 -24px;padding:8px 0 24px;background:var(--bar)}
-.model{margin-left:-16px;min-width:0;color:var(--soft)}
-.model span{overflow:hidden;text-overflow:ellipsis;max-width:200px}
-.model svg{width:14px;height:14px}
+.makeForm .actions{flex-wrap:wrap}
+.cost{flex:1 0 100%;padding-bottom:8px}
+.model{position:relative;display:flex;align-items:center;gap:12px;height:48px;padding:0 14px;border:1px solid var(--line);border-radius:8px}
+.model b{flex:1;min-width:0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.model small{font-size:14px;color:var(--soft);white-space:nowrap}
+.model svg,.purse svg{width:14px;height:14px;color:var(--soft)}
+.model select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.model option,.model optgroup{color:var(--fg);background:var(--bar)}
+.model:focus-within{outline:2px solid var(--teal);outline-offset:-1px}
+.purse{margin-left:-16px;color:var(--soft);font-variant-numeric:tabular-nums}
+.time{display:flex;align-items:center;gap:14px;height:44px;margin:0;font-weight:500;line-height:1}
+.time span{color:var(--soft)}
+.time input{flex:1;min-width:0;height:44px;margin:0;padding:0;border:0;background:none;accent-color:var(--teal);cursor:pointer}
+.time input:focus{outline:0}
+.time input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.time output{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.out{display:inline-flex;align-items:center;gap:2px;margin-right:6px;padding:10px 0;margin-block:-10px;color:var(--teal);font-weight:500;white-space:nowrap}
+.out svg{width:16px;height:16px}
+.bad{color:var(--danger)!important}
 .combo{position:relative;display:block}
 .combo input{padding-right:52px;text-overflow:ellipsis}
 .comboPick{position:absolute;right:1px;top:1px;bottom:1px;width:48px;display:grid;place-items:center;border-radius:7px;color:var(--soft)}
-.comboPick select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
-.comboPick select,.comboPick option,.comboPick optgroup{color:var(--fg);background:var(--bar)}
 .comboPick:focus-within{outline:2px solid var(--teal);outline-offset:-2px}
-.probe{display:flex;align-items:center;gap:12px;margin:-4px 0 12px;min-height:44px}
-.probe .sub{flex:none;border:1px solid var(--line);color:var(--teal)}
-.probe p{font-size:14px;line-height:1.6;color:var(--soft)}
-.probe .bad{color:var(--danger)}
-.setupForm .tick{display:flex;align-items:center;gap:12px;min-height:44px;margin:0 0 4px;font-weight:400;cursor:pointer}
+.setupForm{display:grid;gap:12px}
+.setupForm .desc b{color:var(--fg);font-weight:500}
+.setupForm .tick{display:flex;align-items:center;gap:12px;min-height:44px;margin:0;font-weight:400;cursor:pointer}
 .tick input{width:20px;height:20px;margin:0;padding:0;flex:none;accent-color:var(--teal)}
 
 .ghost{position:absolute;left:0;top:0;pointer-events:all;z-index:1003}
@@ -257,7 +271,6 @@ dd{color:var(--soft)}
  .dock{padding-inline:4px}
  .makeForm .actions,.setupForm .actions{margin-bottom:calc(-20px - env(safe-area-inset-bottom));padding-bottom:calc(20px + env(safe-area-inset-bottom))}
  .chips span{padding:0 13px}
- .makeText textarea{height:clamp(84px,calc(100dvh - var(--kb,0px) - 420px),176px)}
  @media(max-width:359px){.top>.save{min-width:40px}.pick button{min-width:52px;padding:0 4px}}
  dialog,dialog.wide{width:100%;max-width:none;margin:auto 0 0;border-radius:16px 16px 0 0;max-height:calc(100dvh - 24px - var(--kb,0px))}
  .noteForm textarea{height:clamp(84px,calc(100dvh - var(--kb,0px) - 260px),194px)}
@@ -282,7 +295,8 @@ dd{color:var(--soft)}
 
  .makeForm{grid-template-columns:1.25fr 1fr;gap:8px 16px}.makeForm .seg,.makeForm .actions,.makeForm .desc{grid-column:1/-1}
  .makeText{gap:8px}.makeText textarea{height:104px}.refs li{width:64px;height:48px}.refs button{width:100%;height:100%}
- .makeOpts .chips{flex-wrap:wrap;gap:6px}.makeOpts .chips span{padding:0 10px;height:40px}
+ .makeOpts{gap:6px}.makeOpts .chips{gap:6px;overflow-x:auto;scrollbar-width:none}.makeOpts .chips span{padding:0 10px;height:40px}.model{height:44px}.time{height:40px}
  .makeForm .actions,.setupForm .actions{margin-bottom:-14px;padding:4px 0 10px}
- .setupForm{grid-template-columns:1fr 1fr}.setupForm .probe,.setupForm .desc,.setupForm .tick{grid-column:1/-1}}
+ .makeForm .actions{flex-wrap:nowrap;gap:12px}.makeForm .actions>i{display:none}.purse{order:-1}.makeForm .cost{flex:1;padding:0;text-align:right;line-height:1.5}
+ .makeForm .makeText textarea{height:104px}.setupForm{gap:6px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reel .run{animation-duration:var(--hold)!important}}

@@ -11,10 +11,12 @@ The interface is in Chinese. A storyboard canvas that works well on a phone. Lay
 - Snapping, multi-select, group layout, undo and redo, by touch or keyboard
 - Several boards, saved automatically, each exportable as a single backup file
 - Full-screen playback in card order, or one long storyboard image
-- Image and video generation through an API you bring yourself
+- Image and video generation through [Fishport](https://duyuuu.com/), with the price shown before you start
 - A small darkroom: stir a glowing sea and send a frame to the canvas
 
-No account, no server, no analytics. Without an API configured, everything works offline.
+No account, no server, no analytics. Without a key, everything works offline.
+
+Try it online: [studio.duyuuu.com](https://studio.duyuuu.com/)
 
 <a name="start-here"></a>
 
@@ -31,21 +33,23 @@ Then double-click `dist/index.html`, or run `npm start` for a local preview serv
 
 ## Generation
 
-Open “更多” (More) → “接口设置” (API settings) and enter a base URL, your own key and model names. Any API that follows the common `/v1` format can be used, and no provider is built in.
+Open “更多” (More) → “鱼令港 Key” and paste a Fishport key. Create one at [duyuuu.com/desk](https://duyuuu.com/desk/) and choose “全站万能” (all models) to cover both images and video. Costs come out of your Fishport balance.
 
 | Purpose | Request |
 |---|---|
-| List models | `GET /models` |
-| Text to image | `POST /images/generations` |
-| With reference images | `POST /images/edits` |
-| Models that only draw in chat | `POST /chat/completions` |
-| Video | `POST /videos`, falling back to `POST /video/generations` |
+| Available models | `GET /models` |
+| Balance | `GET /usage` |
+| Images | `POST /images/generations` |
+| Video | `POST /videos`, then `GET /videos/:id` and `/content` |
 
-- **The key stays in your browser.** It is cleared when the tab closes unless you choose to remember it. It is never written to boards or backup files, and requests go straight to the address you entered.
-- **The API must allow cross-origin browser requests.**
-- **Nothing is resent automatically after a failure**, so you are not billed twice by accident. A cancelled request may still be billed by the provider.
+- **The key stays in your browser.** It is cleared when the tab closes unless you choose to remember it. It is never written to boards or backup files.
+- **Video is charged at the price shown, and only when it succeeds.** If the price has changed, the request is returned instead of costing more. Image prices are the lowest available line; the amount actually charged is shown when the image arrives.
+- **Nothing is resent automatically after a failure.** A cancelled request may still be billed.
 - **Unfinished videos can be resumed** within 24 hours after closing the page, without submitting again.
-- Automated tests run against a local mock API. Implementations differ, especially for video, so try a short clip first.
+- **Selected pictures become the first and last frames of a video.** Images are drawn from text only until Fishport opens reference images to keys; the canvas will pick that up by itself.
+- Automated tests run against a local mock API.
+
+To point it somewhere else, edit `PORT` at the top of `src/canvas/provider.mjs`.
 
 Boards and media live in this browser's IndexedDB. Clearing browser data removes them, so back up anything important.
 
