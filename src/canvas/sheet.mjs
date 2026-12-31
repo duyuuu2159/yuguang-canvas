@@ -49,10 +49,10 @@ async function load(d) {
 }
 
 const SEND = 1536
-/** 生成时发出去的参考图：太大的先缩小，视频取一帧。读不出来时返回 null */
-export async function snapshot(d) {
+/** 生成时发出去的参考图：超过 most 字节的先缩小，视频取一帧。读不出来时返回 null */
+export async function snapshot(d, most = 3e6) {
   const { blob } = d
-  if (blob && blob.size < 3e6 && /^image\/(png|jpeg|webp)$/.test(blob.type) && !d.thumb) return blob
+  if (blob && blob.size < most && /^image\/(png|jpeg|webp)$/.test(blob.type) && !d.thumb) return blob
   const pic = await load({ ...d, thumb: null })
   if (!pic) return null
   const c = document.createElement('canvas'), k = Math.min(1, SEND / Math.max(pic.w, pic.h))

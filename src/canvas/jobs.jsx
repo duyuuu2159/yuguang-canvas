@@ -23,8 +23,9 @@ async function alone(id, work) {
     return work() // 这个浏览器没有锁，或者本地文件不让用
   }
 }
-const send = async d => {
-  const blob = await snapshot(d)
+// 鱼令港一次最多收 9 MB，几张一起发时每张分到的大小要跟着减
+const send = async (d, i, all) => {
+  const blob = await snapshot(d, Math.min(3e6, 8e6 / all.length))
   if (!blob) throw new Refused('参考图读不出来', { kind: 'ref' })
   return blob
 }
